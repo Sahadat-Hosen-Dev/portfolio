@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { InfiniteSlider } from "@/components/ui/infinite-slider";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
+import WorkflowAnimation from "@/_components/WorkflowAnimation";
 export default function HeroSection() {
   return (
     <>
@@ -51,13 +52,14 @@ export default function HeroSection() {
 
               {/* Right side image */}
               <div className="mt-12 flex justify-center lg:mt-0 lg:w-1/2 lg:justify-center">
-                <Image
+                <WorkflowAnimation name="Sahadat" glasses></WorkflowAnimation>
+                {/* <Image
                   src="/topu.png"
                   alt="Abstract Object"
                   height={400}
                   width={400}
                   className="h-auto max-w-lg object-contain"
-                />
+                /> */}
               </div>
             </div>
           </div>

@@ -12,7 +12,7 @@ export const HeroHeader = () => {
   const isBlogsPage = pathname === "/blogs";
 
   const menuItems = [
-    { name: "Home", href: "/" },
+    { name: "HOME", href: "/" },
     { name: "Service", href: "#service", isActive: isBlogsPage },
     { name: "About", href: "#about", isActive: isBlogsPage },
     { name: "Skills", href: "#skills", isActive: isBlogsPage },

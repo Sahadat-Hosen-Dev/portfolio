@@ -4,18 +4,23 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import React from "react";
 import { ModeToggle } from "./mode-toggle";
-
-const menuItems = [
-  { name: "Home", href: "/" },
-  { name: "Service", href: "#service" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
-];
+import { usePathname } from "next/navigation";
 
 export const HeroHeader = () => {
   const [menuState, setMenuState] = React.useState(false);
+  const pathname = usePathname();
+  const isBlogsPage = pathname === "/blogs";
+
+  const menuItems = [
+    { name: "Home", href: "/" },
+    { name: "Service", href: "#service", isActive: isBlogsPage },
+    { name: "About", href: "#about", isActive: isBlogsPage },
+    { name: "Skills", href: "#skills", isActive: isBlogsPage },
+    { name: "Projects", href: "#projects", isActive: isBlogsPage },
+    { name: "Contact", href: "#contact", isActive: isBlogsPage },
+    // { name: "Blogs", href: "/blogs" },
+  ];
+
   return (
     <header>
       <nav
@@ -44,16 +49,24 @@ export const HeroHeader = () => {
 
               <div className="hidden lg:block ml-35">
                 <ul className="flex gap-12 text-sm">
-                  {menuItems.map((item, index) => (
-                    <li key={index}>
-                      <Link
-                        href={item.href}
-                        className=" hover:text-accent-foreground block duration-150 font-bold"
-                      >
-                        <span>{item.name}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {menuItems.map((item, index) => {
+                    return (
+                      <li key={index}>
+                        {item.isActive ? (
+                          <span className="block duration-150 font-bold text-gray-400 cursor-not-allowed">
+                            {item.name}
+                          </span>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            className="hover:text-accent-foreground block duration-150 font-bold"
+                          >
+                            {item.name}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>

@@ -1,33 +1,42 @@
-import Link from "next/link";
+"use client";
 
-const links = [
-  {
-    title: "Home",
-    href: "/",
-  },
-  {
-    title: "Service",
-    href: "#service",
-  },
-  {
-    title: "About",
-    href: "#about",
-  },
-  {
-    title: "Skills",
-    href: "#skills",
-  },
-  {
-    title: "Projects",
-    href: "#projects",
-  },
-  {
-    title: "Contact",
-    href: "#contact",
-  },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function FooterSection() {
+  const pathname = usePathname();
+  const isBlogsPage = pathname === "/blogs";
+  const links = [
+    {
+      title: "Home",
+      href: "/",
+    },
+    {
+      title: "Service",
+      href: "#service",
+      isActive: isBlogsPage,
+    },
+    {
+      title: "About",
+      href: "#about",
+      isActive: isBlogsPage,
+    },
+    {
+      title: "Skills",
+      href: "#skills",
+      isActive: isBlogsPage,
+    },
+    {
+      title: "Projects",
+      href: "#projects",
+      isActive: isBlogsPage,
+    },
+    {
+      title: "Contact",
+      href: "#contact",
+      isActive: isBlogsPage,
+    },
+  ];
   return (
     <footer className="py-10 md:py-20">
       <div className="mx-auto max-w-5xl px-6">
@@ -36,15 +45,24 @@ export default function FooterSection() {
         </Link>
 
         <div className="my-8 flex flex-wrap justify-center gap-6 text-sm">
-          {links.map((link, index) => (
-            <Link
-              key={index}
-              href={link.href}
-              className="text-muted-foreground hover:text-primary block duration-150"
-            >
-              <span>{link.title}</span>
-            </Link>
-          ))}
+          {links.map((link, index) => {
+            return link.isActive ? (
+              <span
+                key={index}
+                className="block font-semibold text-gray-400 cursor-not-allowed"
+              >
+                {link.title}
+              </span>
+            ) : (
+              <Link
+                key={index}
+                href={link.href}
+                className="text-muted-foreground hover:text-primary block duration-150"
+              >
+                <span>{link.title}</span>
+              </Link>
+            );
+          })}
         </div>
         <div className="my-8 flex flex-wrap justify-center gap-6 text-sm">
           {/* <Link

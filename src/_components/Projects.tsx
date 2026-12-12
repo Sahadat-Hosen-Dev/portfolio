@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 // import { GitHubIcon, LinkIcon, BuildIcon } from "@/components/icons"; // Replace with your icons
 
 interface Project {
@@ -30,15 +31,8 @@ const Projects: React.FC = () => {
         "Express.js",
         "React.js",
         "Node.js",
-        "React Router",
-        "Context API",
-        "React Hook Form",
-        "Material-Ui",
-        "JWT Authentication",
-        "Multer",
-        "Cloudinary",
-        "SSLCommerz",
         "Easy-peasy",
+        "Postman",
       ],
       features: [
         {
@@ -90,14 +84,7 @@ const Projects: React.FC = () => {
       gitHubLink: "#",
       caseStudyLink: "#",
       duration: 8,
-      tackStack: [
-        "MongoDB",
-        "Express.js",
-        "React.js",
-        "Node.js",
-        "JWT",
-        "Swagger",
-      ],
+      tackStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Swagger"],
       features: [
         { title: "Secure Authentication" },
         { title: "User & Role Management" },
@@ -116,14 +103,7 @@ const Projects: React.FC = () => {
       gitHubLink: "#",
       caseStudyLink: "#",
       duration: 7,
-      tackStack: [
-        "MongoDB",
-        "Express.js",
-        "React.js",
-        "Node.js",
-        "JWT",
-        "Multer",
-      ],
+      tackStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Postman"],
       features: [
         { title: "Role-Based Authentication" },
         { title: "Employee Management" },
@@ -188,23 +168,30 @@ const Projects: React.FC = () => {
 
             {/* Content Section */}
             <div className="p-6 flex flex-col gap-4">
-              <h2 className="text-xl font-bold text-center text-white">
+              <h2 className="text-xl font-bold text-white">
                 {index + 1}. {project.name}
               </h2>
 
-              <p className="text-gray-300">{project.description}</p>
+              <p className="text-gray-300">
+                {project.description.slice(0, 220)}...{" "}
+                <Button variant="link">Read More.</Button>
+              </p>
 
               {/* Tech Stack */}
               <div>
-                <div className="flex items-center gap-2">
-                  {/* <BuildIcon className="w-5 h-5" /> */}
-                  <span className="font-bold text-white">Tech Stack:</span>
+                <div className="flex justify-between gap-2">
+                  {/* You can add an icon here if needed */}
+                  <span className="font-bold text-white text-lg">
+                    Tech Stack
+                  </span>
+                  <Button>Details</Button>
                 </div>
-                <div className="flex flex-wrap gap-2 mt-2">
+
+                <div className="flex flex-wrap gap-3 mt-3">
                   {project.tackStack.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-2 py-1 border border-white rounded-full text-sm font-semibold text-white hover:bg-white/10 transition"
+                      className="px-3 py-1.5 rounded-full text-sm font-medium text-white border border-white/30 bg-white/5 shadow-sm hover:bg-white/15 hover:border-white/60 transition-all duration-200"
                     >
                       {tech}
                     </span>

@@ -14,7 +14,7 @@ export const HeroHeader = () => {
   const menuItems = [
     { name: "HOME", href: "/" },
     { name: "Service", href: "#service", isActive: isBlogsPage },
-    { name: "About", href: "#about", isActive: isBlogsPage },
+    { name: "ABOUT", href: "#about", isActive: isBlogsPage },
     { name: "Skills", href: "#skills", isActive: isBlogsPage },
     { name: "Projects", href: "#projects", isActive: isBlogsPage },
     { name: "Contact", href: "#contact", isActive: isBlogsPage },

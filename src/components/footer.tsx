@@ -8,7 +8,7 @@ export default function FooterSection() {
   const isBlogsPage = pathname === "/blogs";
   const links = [
     {
-      title: "Home",
+      title: "HOME",
       href: "/",
     },
     {
@@ -17,7 +17,7 @@ export default function FooterSection() {
       isActive: isBlogsPage,
     },
     {
-      title: "About",
+      title: "ABOUT",
       href: "#about",
       isActive: isBlogsPage,
     },
@@ -40,8 +40,13 @@ export default function FooterSection() {
   return (
     <footer className="py-10 md:py-20">
       <div className="mx-auto max-w-5xl px-6">
-        <Link href="/" aria-label="go home" className="mx-auto block size-fit">
+        <Link
+          href="/"
+          aria-label="go home"
+          className="mx-auto block size-fit text-2xl font-bold tracking-tight"
+        >
           {/* <Logo /> */}
+          SAHADAT<span className="text-blue-500">.</span>
         </Link>
 
         <div className="my-8 flex flex-wrap justify-center gap-6 text-sm">

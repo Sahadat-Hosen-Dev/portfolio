@@ -1,6 +1,11 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { useMotionValue, animate, motion } from 'motion/react';
+import {
+  useMotionValue,
+  useReducedMotion,
+  animate,
+  motion,
+} from 'motion/react';
 import { useState, useEffect } from 'react';
 import useMeasure from 'react-use-measure';
 
@@ -28,8 +33,21 @@ export function InfiniteSlider({
   const translation = useMotionValue(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [key, setKey] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+  const [canHover, setCanHover] = useState(false);
+
+  // Only slow down on hover for real hover-capable pointers; on touch a tap
+  // fires hover-start without a reliable hover-end and the slider gets stuck.
+  useEffect(() => {
+    const mql = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setCanHover(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     let controls;
     const size = direction === 'horizontal' ? width : height;
     const contentSize = size + gap;
@@ -75,10 +93,33 @@ export function InfiniteSlider({
     isTransitioning,
     direction,
     reverse,
+    prefersReducedMotion,
   ]);
 
-  const hoverProps = speedOnHover
-    ? {
+  if (prefersReducedMotion) {
+    return (
+      <div
+        className={cn(
+          direction === 'horizontal' ? 'overflow-x-auto' : 'overflow-y-auto',
+          className
+        )}
+      >
+        <div
+          className='flex w-max'
+          style={{
+            gap: `${gap}px`,
+            flexDirection: direction === 'horizontal' ? 'row' : 'column',
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  const hoverProps =
+    speedOnHover && canHover
+      ? {
         onHoverStart: () => {
           setIsTransitioning(true);
           setCurrentSpeed(speedOnHover);

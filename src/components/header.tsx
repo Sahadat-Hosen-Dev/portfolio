@@ -12,13 +12,12 @@ export const HeroHeader = () => {
   const isBlogsPage = pathname === "/blogs";
 
   const menuItems = [
-    { name: "HOME", href: "/" },
+    { name: "Home", href: "/" },
     { name: "Service", href: "#service", isActive: isBlogsPage },
-    { name: "ABOUT", href: "#about", isActive: isBlogsPage },
+    { name: "About", href: "#about", isActive: isBlogsPage },
     { name: "Skills", href: "#skills", isActive: isBlogsPage },
     { name: "Projects", href: "#projects", isActive: isBlogsPage },
     { name: "Contact", href: "#contact", isActive: isBlogsPage },
-    // { name: "Blogs", href: "/blogs" },
   ];
 
   return (
@@ -35,7 +34,7 @@ export const HeroHeader = () => {
                 aria-label="home"
                 className="flex items-center space-x-2 text-2xl font-bold"
               >
-                PORTFOLIO
+                SAHADAT<span className="text-blue-500">.</span>
               </Link>
 
               <button

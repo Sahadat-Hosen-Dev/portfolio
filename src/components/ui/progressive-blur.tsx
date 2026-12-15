@@ -24,12 +24,12 @@ export function ProgressiveBlur({
   ...props
 }: ProgressiveBlurProps) {
   const layers = Math.max(blurLayers, 2);
-  const segmentSize = 1 / (blurLayers + 1);
+  const segmentSize = 1 / (layers + 1);
+  const angle = GRADIENT_ANGLES[direction];
 
   return (
     <div className={cn('relative', className)}>
       {Array.from({ length: layers }).map((_, index) => {
-        const angle = GRADIENT_ANGLES[direction];
         const gradientStops = [
           index * segmentSize,
           (index + 1) * segmentSize,

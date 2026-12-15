@@ -19,7 +19,6 @@ export default function Home() {
       <Projects></Projects>
       <ContactSection></ContactSection>
       <FAQsThree />
-      <WorkflowAnimation name="Sahadat" glasses />;
     </>
   );
 }

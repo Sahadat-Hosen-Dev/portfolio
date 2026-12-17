@@ -1,7 +1,22 @@
 "use client";
 
 import { FC } from "react";
-import { useTheme } from "next-themes";
+import {
+  Activity,
+  Briefcase,
+  Container,
+  Gauge,
+  GraduationCap,
+  Layers,
+  MapPin,
+  ShieldCheck,
+  Target,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import IntegrationsSection from "@/components/integrations-4";
+import TechStack from "./TechStack";
 
 type ProblemSolution = {
   id: number;
@@ -44,171 +59,203 @@ const problemsAndSolutions: ProblemSolution[] = [
   },
 ];
 
+const quickFacts: { icon: LucideIcon; label: string; value: string }[] = [
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Kishoreganj, Dhaka, Bangladesh",
+  },
+  {
+    icon: Briefcase,
+    label: "Experience",
+    value: "3+ Years (Professional)",
+  },
+  {
+    icon: GraduationCap,
+    label: "Education",
+    value: "B.Sc. in Computer Science & Engineering",
+  },
+  { icon: Target, label: "Focus", value: "MERN Stack & System Design" },
+];
+
+const stats = [
+  { value: "3+", label: "Years Experience" },
+  { value: "MERN", label: "Core Stack" },
+  { value: "Docker + CI/CD", label: "Automated Deployments" },
+  { value: "System Design", label: "Architecture Mindset" },
+];
+
+const approach: { icon: LucideIcon; title: string; text: string }[] = [
+  {
+    icon: Gauge,
+    title: "Performance First",
+    text: "Redis caching, MongoDB indexing, pagination and lean queries to cut loading time and keep APIs fast.",
+  },
+  {
+    icon: Activity,
+    title: "Observability",
+    text: "ELK Stack logging and monitoring so issues are found and fixed quickly in production.",
+  },
+  {
+    icon: Container,
+    title: "Automated Delivery",
+    text: "Docker and GitHub Actions CI/CD pipelines that deploy to a VPS behind an NGINX reverse proxy.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure by Default",
+    text: "JWT authentication, bcrypt, refresh tokens, RBAC, Zod validation and email verification.",
+  },
+  {
+    icon: Layers,
+    title: "Scalable Architecture",
+    text: "Clean OOP, modular design and event-driven thinking, with Socket.io for real-time features.",
+  },
+  {
+    icon: Users,
+    title: "Customer-Focused",
+    text: "Turning real customer problems into reliable, maintainable solutions backed by Swagger docs and Jest tests.",
+  },
+];
+
+const experiencePoints = [
+  "Built end-to-end MERN applications: eCommerce platforms, admin dashboards, API integrations and real-time apps.",
+  "Owned the full lifecycle: planning, database design, authentication, API development and deployment.",
+  "Shipped with Docker and CI/CD pipelines on a VPS, with monitoring through the ELK Stack.",
+  "Optimized performance with caching, indexing and query tuning.",
+];
+
+const IconBadge = ({ icon: Icon }: { icon: LucideIcon }) => (
+  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+    <Icon className="size-5" aria-hidden />
+  </div>
+);
+
+const SectionTitle = ({ children }: { children: string }) => (
+  <h3 className="mb-6 text-2xl font-semibold tracking-tight">{children}</h3>
+);
+
 const AboutMe: FC = () => {
-  const { resolvedTheme } = useTheme();
   return (
-    <section
-      id="about"
-      className={`w-full py-20 ${
-        resolvedTheme === "dark" ? "text-white" : "text-black"
-      }`}
-    >
-      {/* Heading */}
-      <h2 className="text-balance text-4xl font-semibold lg:text-5xl flex justify-center">
-        About
-      </h2>
+    <section id="about" className="w-full py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Heading */}
+        <div className="text-center">
+          <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
+            About Me
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Full Stack Engineer who builds fast, scalable and production-ready
+            systems.
+          </p>
+        </div>
 
-      {/* Sub Title */}
-      <p className="text-center mt-2 ">
-        Things You Should Know About My Engineering DNA
-      </p>
+        {/* Intro + quick facts */}
+        <div className="mt-20 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <div className="space-y-4 leading-relaxed">
+            <p>
+              Assalamu Alaykum, I&apos;m{" "}
+              <span className="font-semibold">Sahadat Hosen</span>, a Full Stack
+              Developer specializing in the MERN stack with 3+ years of
+              professional experience. I design, build and ship production-ready
+              applications, with a strong focus on performance, reliability and
+              solving real customer problems.
+            </p>
+            <p className="text-muted-foreground">
+              I take ownership from end to end: planning and database design,
+              APIs and user interfaces, then deployment and monitoring. Clean
+              code, user-focused design and measurable performance guide every
+              project I build.
+            </p>
+          </div>
 
-      {/* Intro Section */}
-      <MyIntro />
+          <Card className="shadow-zinc-950/5">
+            <CardContent className="space-y-4">
+              {quickFacts.map(({ icon, label, value }) => (
+                <div key={label} className="flex items-center gap-3">
+                  <IconBadge icon={icon} />
+                  <div>
+                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                      {label}
+                    </p>
+                    <p className="text-sm font-medium">{value}</p>
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Stat tiles */}
+        <div className="mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {stats.map(({ value, label }) => (
+            <div
+              key={label}
+              className="rounded-xl border bg-background p-4 text-center"
+            >
+              <p className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-xl font-semibold text-transparent sm:text-2xl dark:from-blue-400 dark:to-cyan-300">
+                {value}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* How I engineer */}
+        <div className="mt-30">
+          <SectionTitle>How I Engineer</SectionTitle>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {approach.map(({ icon, title, text }) => (
+              <Card key={title} className="shadow-zinc-950/5">
+                <CardHeader className="flex items-center gap-3">
+                  <IconBadge icon={icon} />
+                  <h4 className="font-medium">{title}</h4>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{text}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Education + experience */}
+        <div className="mt-40 grid gap-6 md:grid-cols-2">
+          <Card className="shadow-zinc-950/5">
+            <CardHeader className="flex items-center gap-3">
+              <IconBadge icon={GraduationCap} />
+              <h3 className="text-lg font-semibold">Education</h3>
+            </CardHeader>
+            <CardContent>
+              <p className="font-medium">
+                B.Sc. in Computer Science &amp; Engineering
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Gono Bishwabidyalay, Savar, Dhaka
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-zinc-950/5">
+            <CardHeader className="flex items-center gap-3">
+              <IconBadge icon={Briefcase} />
+              <h3 className="text-lg font-semibold">
+                Experience: 3+ Years (Professional)
+              </h3>
+            </CardHeader>
+            <CardContent>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                {experiencePoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+
+        <IntegrationsSection></IntegrationsSection>
+      </div>
     </section>
-  );
-};
-
-const MyIntro: FC = () => {
-  return (
-    <div className="container mx-auto mt-12 px-4">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-15 ">
-        {/* Left Side Box */}
-        <div className="md:col-span-3 flex justify-center items-center">
-          <div className="bg-[#191b1f] text-gray-300 w-100 p-4 rounded-lg flex flex-col gap-2 shadow-lg">
-            <p>Residence: Bangladesh</p>
-            <p>District: Dhaka</p>
-            <p>City: Kishoreganj</p>
-            <p>Experience: 3+ Years (Professional)</p>
-          </div>
-        </div>
-
-        {/* Right Side Content */}
-        <div className="md:col-span-9 flex justify-center">
-          <div className="ml-0 md:ml-16 tracking-wide leading-relaxed max-w-3xl">
-            <p className="mt-2">
-              Assalamu Alaykum, I’m Sahadat Hosen. I hold a B.Sc. in Computer
-              Science & Engineering from Gono Bishwabidyalay, Savar, Dhaka.
-              {/* I am a passionate Full-Stack Web Developer with over 3 years of
-              experience, specialising in the{" "}
-              <strong className="text-yellow-400">MERN stack</strong> (MongoDB,
-              Express.js, React, and Node.js). I hold a B.Sc. in Computer
-              Science and Engineering and enjoy building scalable web
-              applications that solve real-world problems. With a focus on clean
-              code, performance, and user experience, I’m always eager to learn,
-              grow, and contribute to impactful software projects. */}
-            </p>
-            <p className="mt-2">
-              I am a Full Stack Web Developer specializing in the MERN Stack —
-              MongoDB, Express.js, React.js, and Node.js. Also use Node.js for
-              best SEO Friendly Website I build production-ready, scalable
-              applications using clean code and user-focused design principles.
-            </p>
-            <p className="mt-2">
-              My strong frontend skills include JavaScript (ES6+), TypeScript,
-              React.js, Redux, Next.js, Tailwind CSS, and Material-UI, enabling
-              me to craft responsive and high-performance user interfaces. On
-              the backend, I utilize Node.js, Express.js, MongoDB, Mongoose, API
-              Documentation (Swagger, Postman) and REST API development to
-              create secure and optimized server-side solutions.
-            </p>
-            <p className="mt-2">
-              I have experience delivering full-stack web applications,
-              including eCommerce platforms, admin dashboards, API integrations,
-              and real-time applications. My development process covers project
-              planning, database design, authentication (JWT), API development,
-              deployment, and performance optimization.
-            </p>
-
-            {/* Skills / Highlights */}
-            {/* <div className="mt-6 flex flex-col gap-3">
-              <Highlight
-                text={
-                  <>
-                    <strong className="text-orange-400">3+</strong> years of
-                    hands-on experience
-                  </>
-                }
-                aos="flip-left"
-                duration={2000}
-              />
-              <Highlight text="Eager learner & problem solver" aos="fade-up" />
-              <Highlight
-                text={
-                  <>
-                    Builds{" "}
-                    <strong className="text-yellow-400">50+ MERN Stack</strong>{" "}
-                    Projects
-                  </>
-                }
-                aos="fade-up"
-                duration={2000}
-              />
-              <Highlight
-                text={
-                  <>
-                    Solved{" "}
-                    <strong className="text-yellow-400">100+ JavaScript</strong>{" "}
-                    problems on HackerRank
-                  </>
-                }
-                aos="fade-up"
-                duration={3000}
-              />
-              <Highlight text="Comfortable with Git & GitHub" aos="fade-up" />
-              <Highlight text="Integrated third-party services" aos="fade-up" />
-              <Highlight text="Deployed full-stack projects" aos="fade-up" />
-              <Highlight
-                text={
-                  <>
-                    Practicing Data Structures & Algorithms{" "}
-                    <strong className="text-orange-400">(DSA)</strong>
-                  </>
-                }
-                aos="fade-up"
-                duration={7000}
-              />
-              <Highlight
-                text={
-                  <>
-                    Strong grasp of Object-Oriented Programming{" "}
-                    <strong className="text-orange-400">(OOP)</strong>
-                  </>
-                }
-                aos="fade-up"
-                duration={8000}
-              />
-              <Highlight
-                text="Strong debugging and testing skills"
-                aos="fade-up"
-                duration={9000}
-              />
-            </div> */}
-          </div>
-        </div>
-      </div>
-      <div className="divide-y divide-dashed mt-30">
-        <h2 className="text-balance text-2xl font-semibold ">
-          Problems I Faced & How I Solved Them
-        </h2>
-        {problemsAndSolutions.map((item, index) => (
-          <div key={index} className="pb-6 pt-10">
-            <h3 className="font-medium">{item.title}</h3>
-            {/* <p className="mt-4">
-                    We offer a 30-day money back guarantee. If you are not
-                    satisfied with our product, you can request a refund within
-                    30 days of your purchase.
-                  </p> */}
-
-            <ol className="list-outside list-decimal space-y-2 pl-4">
-              <li className="mt-4">Problem: {item.problem}</li>
-              <li className="mt-4">Solution: {item.solution}</li>
-              <li className="mt-4">Extra Insight: {item.extraInsight}</li>
-            </ol>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 };
 

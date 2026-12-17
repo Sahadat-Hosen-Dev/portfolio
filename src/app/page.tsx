@@ -14,8 +14,6 @@ export default function Home() {
       <HeroSection />
       <Features />
       <AboutMe></AboutMe>
-      <Education></Education>
-      <IntegrationsSection></IntegrationsSection>
       <Projects></Projects>
       <ContactSection></ContactSection>
       <FAQsThree />

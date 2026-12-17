@@ -7,41 +7,40 @@ import { Card } from "@/components/ui/card";
 
 export default function ContactForm() {
   return (
-    <section className="">
-      <div className="mx-auto max-w-3xl px-8 lg:px-0">
-        <Card className="mx-auto mt-12 max-w-lg p-8 shadow-md sm:p-16">
-          <div>
-            <h2 className="text-xl font-semibold">
-              Lets get you to the right place
-            </h2>
-            <p className="mt-4 text-sm">
-              Write a valuable message, How can I help you!
-            </p>
-          </div>
-
-          <form
-            action=""
-            className="**:[&>label]:block mt-12 space-y-6 *:space-y-3"
-          >
-            <div>
-              <Label htmlFor="name">Full name</Label>
-              <Input type="text" id="name" required />
-            </div>
-
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input type="email" id="email" required />
-            </div>
-
-            <div>
-              <Label htmlFor="msg">Message</Label>
-              <Textarea id="msg" rows={3} />
-            </div>
-
-            <Button>Submit</Button>
-          </form>
-        </Card>
+    <Card className="h-full p-6 shadow-md shadow-zinc-950/5 sm:p-8">
+      <div>
+        <h3 className="text-2xl font-semibold">Send me a message</h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Write a valuable message, how can I help you?
+        </p>
       </div>
-    </section>
+
+      <form action="" className="mt-2 space-y-5 *:space-y-2">
+        <div>
+          <Label htmlFor="name" className="block">
+            Full name
+          </Label>
+          <Input type="text" id="name" required />
+        </div>
+
+        <div>
+          <Label htmlFor="email" className="block">
+            Email
+          </Label>
+          <Input type="email" id="email" required />
+        </div>
+
+        <div>
+          <Label htmlFor="msg" className="block">
+            Message
+          </Label>
+          <Textarea id="msg" rows={4} />
+        </div>
+
+        <Button className="w-full bg-blue-600 text-white hover:bg-blue-700 sm:w-auto">
+          Send Message
+        </Button>
+      </form>
+    </Card>
   );
 }

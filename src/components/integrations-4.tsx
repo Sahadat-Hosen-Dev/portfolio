@@ -4,16 +4,17 @@ import Link from "next/link";
 import StatsSection from "./stats";
 import Image from "next/image";
 import LogoCloud from "./logo-cloud";
+import TechStack from "@/_components/TechStack";
 
 export default function IntegrationsSection() {
   return (
-    <section id="skills">
+    <section className="mt-30" id="skills">
       <div className="bg-muted dark:bg-background py-20">
         <div className="mx-auto max-w-lg space-y-6 text-center">
           <h2 className="text-balance text-3xl font-semibold md:text-4xl">
             SKILLS
           </h2>
-          <p className="text-muted-foreground">This is my Development Stack.</p>
+          <p className="text-muted-foreground">My Development Stack.</p>
 
           <Button variant="outline" size="sm" asChild>
             <Link href="#">Full Stack Developer</Link>
@@ -102,7 +103,8 @@ export default function IntegrationsSection() {
             </div>
           </div>
         </div>
-        <LogoCloud></LogoCloud>
+        <TechStack></TechStack>
+        {/* <LogoCloud></LogoCloud> */}
         <StatsSection></StatsSection>
       </div>
     </section>
@@ -130,13 +132,13 @@ const IntegrationCard = ({
     <div
       className={cn(
         "bg-background relative flex size-12 rounded-xl border dark:bg-transparent",
-        className
+        className,
       )}
     >
       <div
         className={cn(
           "relative z-20 m-auto size-fit *:size-6",
-          isCenter && "*:size-8"
+          isCenter && "*:size-8",
         )}
       >
         {children}
@@ -156,7 +158,7 @@ const IntegrationCard = ({
             position === "right-middle" &&
               "bg-linear-to-l right-full top-1/2 w-[120px] origin-right",
             position === "right-bottom" &&
-              "bg-linear-to-l right-full top-1/2 w-[130px] origin-right rotate-[25deg]"
+              "bg-linear-to-l right-full top-1/2 w-[130px] origin-right rotate-[25deg]",
           )}
         />
       )}

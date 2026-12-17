@@ -172,7 +172,7 @@ export default function Features() {
           ))}
         </div>
 
-        <div className="mt-16 text-center md:mt-24">
+        <div className="mt-16 text-center md:mt-40">
           <h2 className="text-balance text-3xl font-semibold lg:text-4xl">
             System Design &amp; Architecture
           </h2>

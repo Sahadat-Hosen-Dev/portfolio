@@ -17,14 +17,13 @@ import {
 export default function Features() {
   const services = [
     {
-      title: "MERN Stack Development",
+      title: "Full-Stack Development (MERN)",
       logo: "/fullStackLogo.png",
       points: [
         "End-to-end apps with MongoDB, Express, React and Node.js",
         "Secure authentication (JWT) and role-based access control",
         "Clean, scalable and maintainable architecture",
       ],
-      example: "LMS or employee management system",
     },
     {
       title: "React Dashboards & Admin Panels",
@@ -34,7 +33,6 @@ export default function Features() {
         "Predictable state with Redux / Easy Peasy and validated forms",
         "Responsive, reusable component libraries",
       ],
-      example: "Analytics or admin dashboard with live data",
     },
     {
       title: "SEO-Friendly Next.js Websites",
@@ -44,7 +42,6 @@ export default function Features() {
         "Metadata, sitemap and structured data for better rankings",
         "Fast load times and strong Core Web Vitals",
       ],
-      example: "Business website, portfolio or blog that ranks on Google",
     },
     {
       title: "REST API & Backend",
@@ -54,7 +51,6 @@ export default function Features() {
         "API documentation with Swagger, tested with Postman",
         "Unit and integration testing with Jest",
       ],
-      example: "Booking or e-commerce backend API",
     },
     {
       title: "Database Design",
@@ -64,7 +60,6 @@ export default function Features() {
         "Indexing and aggregation pipelines for fast queries",
         "Data modelling for multi-role applications",
       ],
-      example: "User, order and payment data model",
     },
     {
       title: "Docker & CI/CD Pipelines",
@@ -74,7 +69,6 @@ export default function Features() {
         "GitHub Actions workflows to build, test and deploy",
         "Automated, repeatable releases with no manual steps",
       ],
-      example: "Push to main auto-deploys a MERN app to a VPS",
     },
     {
       title: "Responsive UI Design",
@@ -84,7 +78,6 @@ export default function Features() {
         "Consistent experience across devices, with dark mode",
         "Accessible, polished user interfaces",
       ],
-      example: "Landing page or dashboard that works on every screen",
     },
   ];
 
@@ -175,7 +168,7 @@ export default function Features() {
         </div>
         <div className="@min-4xl:max-w-full @min-4xl:grid-cols-3 mx-auto mt-8 grid max-w-sm gap-6 *:text-center md:mt-16">
           {services.map((item) => (
-            <ServiceCard key={item.title} {...item} />
+            <ServiceCard isExample={false} key={item.title} {...item} />
           ))}
         </div>
 
@@ -184,7 +177,8 @@ export default function Features() {
             System Design &amp; Architecture
           </h2>
           <p className="mt-4">
-            Designing systems that are fast, scalable and reliable.
+            Designing systems those I follow for fast, scalable and reliable
+            application.
           </p>
         </div>
         <div className="@min-4xl:max-w-full @min-4xl:grid-cols-3 mx-auto mt-8 grid max-w-sm gap-6 *:text-center md:mt-16">
@@ -200,9 +194,10 @@ export default function Features() {
 type ServiceCardProps = {
   title: string;
   points: string[];
-  example: string;
+  example?: string;
   logo?: string;
   icon?: LucideIcon;
+  isExample?: boolean;
 };
 
 const ServiceCard = ({
@@ -211,6 +206,7 @@ const ServiceCard = ({
   example,
   logo,
   icon: Icon,
+  isExample = true,
 }: ServiceCardProps) => (
   <Card className="group shadow-zinc-950/5">
     <CardHeader className="pb-3">
@@ -231,14 +227,17 @@ const ServiceCard = ({
       <h3 className="mt-6 font-medium">{title}</h3>
     </CardHeader>
 
-    <CardContent>
-      <ul className="list-disc space-y-1.5 pl-5 text-left text-sm">
+    <CardContent className="flex flex-1 flex-col">
+      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-left text-sm">
         {points.map((point) => (
           <li key={point}>{point}</li>
         ))}
       </ul>
-      <p className="mt-4 border-t pt-3 text-left text-sm">
-        <span className="font-semibold">Example:</span> {example}
+      <p className="mt-auto border-t pt-3 text-left text-sm">
+        <span className="font-semibold">
+          {isExample == true ? "Ex. " : ""}
+          {isExample == true ? example : ""}
+        </span>
       </p>
     </CardContent>
   </Card>

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, Clock, ExternalLink, Github } from "lucide-react";
+import React from "react";
+import { Clock, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -12,65 +12,17 @@ interface Project {
   liveUrl: string;
   gitHubLink?: string | null;
   duration: number;
-  caseStudyLink: string;
-  tackStack: string[];
-  features: { title: string }[];
 }
 
 const projects: Project[] = [
   {
     name: "Sureline Health",
     description:
-      "SurelineHealth.com is a full-featured healthcare management platform built with the MERN stack. It connects patients, doctors, health hubs, and admins through a secure, role-based system. The platform supports online appointment booking, real-time video consultations, prescription management, and promo code rewards, while providing dedicated dashboards for different user roles. With JWT authentication, admin controls, and activity monitoring, SurelineHealth ensures a safe, efficient, and streamlined digital healthcare experience.",
+      "A MERN-stack healthcare platform connecting patients, doctors, health hubs and admins through secure, role-based dashboards. Supports appointment booking, real-time video consultations, prescriptions and promo-code rewards.",
     image: "/project-surelineHealth.png",
     liveUrl: "https://www.surelinehealth.com/",
     gitHubLink: null,
-    caseStudyLink: "#",
     duration: 6,
-    tackStack: [
-      "MongoDB",
-      "Express.js",
-      "React.js",
-      "Node.js",
-      "Easy-peasy",
-      "Postman",
-    ],
-    features: [
-      {
-        title: "JWT-based authentication system with role-based access control",
-      },
-      { title: "Four user roles: Patient, Doctor, HealthHub, and Admin" },
-      {
-        title:
-          "Patients, healthHubs and doctors can register; doctors must be approved by admin",
-      },
-      { title: "Dedicated dashboards for Admin and Doctor." },
-      {
-        title:
-          "Patient and HealthHub can manage all activities from profile section.",
-      },
-      {
-        title:
-          "Appointment booking by Patient or HealthHub with doctor approval",
-      },
-      {
-        title: "Real-time video consultation system based on schedule and slot",
-      },
-      { title: "Doctors can generate prescriptions after consultation" },
-      { title: "Patients and HealthHubs can view prescriptions securely" },
-      { title: "Admin & HealthHub can generate promo codes" },
-      { title: "Patient gets 10% discount when using promo code." },
-      {
-        title: "HealthHub receives 20% reward if anyone uses their promo code.",
-      },
-      {
-        title: "Admin-only forced password reset feature for enhanced control",
-      },
-      {
-        title:
-          "Admin can monitor all user and appointment activity in one place",
-      },
-    ],
   },
   {
     name: "Library Management System",
@@ -79,17 +31,7 @@ const projects: Project[] = [
     image: "/lms.png",
     liveUrl: "#",
     gitHubLink: "#",
-    caseStudyLink: "#",
     duration: 8,
-    tackStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Swagger"],
-    features: [
-      { title: "Secure Authentication" },
-      { title: "User & Role Management" },
-      { title: "Book Management" },
-      { title: "Review System" },
-      { title: "Book Issue Tracking" },
-      { title: "Private Routes" },
-    ],
   },
   {
     name: "Employee Management System",
@@ -98,35 +40,13 @@ const projects: Project[] = [
     image: "/emsPhoto.png",
     liveUrl: "#",
     gitHubLink: "#",
-    caseStudyLink: "#",
     duration: 7,
-    tackStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Postman"],
-    features: [
-      { title: "Role-Based Authentication" },
-      { title: "Employee Management" },
-      { title: "Task Assignment" },
-      { title: "Task Submission" },
-      { title: "Feedback System" },
-      { title: "Employee Dashboard" },
-    ],
   },
 ];
 
-const HIGHLIGHT_COUNT = 3;
-const SUMMARY_LENGTH = 160;
-
 const hasLink = (url?: string | null): url is string => !!url && url !== "#";
 
-const summarize = (text: string) => {
-  if (text.length <= SUMMARY_LENGTH) return text;
-  const cut = text.slice(0, SUMMARY_LENGTH);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}...`;
-};
-
 const ProjectCard = ({ project }: { project: Project }) => {
-  const [open, setOpen] = useState(false);
-  const highlights = project.features.slice(0, HIGHLIGHT_COUNT);
-  const moreFeatures = project.features.slice(HIGHLIGHT_COUNT);
   const hasLive = hasLink(project.liveUrl);
   const hasSource = hasLink(project.gitHubLink);
 
@@ -142,7 +62,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         <div
           role="img"
           aria-label={`${project.name} screenshot`}
-          className="h-56 bg-cover bg-top transition-all duration-[4000ms] group-hover:bg-bottom"
+          className="h-64 bg-cover bg-top transition-all duration-[4000ms] group-hover:bg-bottom sm:h-72"
           style={{ backgroundImage: `url(${project.image})` }}
         />
       </div>
@@ -156,49 +76,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </span>
         </div>
 
-        <p className="text-sm text-muted-foreground">
-          {open ? project.description : summarize(project.description)}
-        </p>
-
-        <div>
-          <p className="mb-2 text-sm font-medium">Key Highlights</p>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
-            {highlights.map((feature) => (
-              <li key={feature.title}>{feature.title}</li>
-            ))}
-            {open &&
-              moreFeatures.map((feature) => (
-                <li key={feature.title}>{feature.title}</li>
-              ))}
-          </ul>
-          {moreFeatures.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-            >
-              {open ? "Show less" : `View details (+${moreFeatures.length})`}
-              <ChevronDown
-                className={`size-4 transition-transform ${
-                  open ? "rotate-180" : ""
-                }`}
-                aria-hidden
-              />
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {project.tackStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border bg-background px-2.5 py-1 text-xs font-medium"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <p className="text-sm text-muted-foreground">{project.description}</p>
 
         {/* Actions pinned to the bottom */}
         <div className="mt-auto flex flex-wrap items-center gap-3 border-t pt-4">

@@ -20,7 +20,11 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 const roles = [
   "Full Stack Developer",
   "MERN Stack Specialist",
+  "System Design",
+  "DSA",
   "Fimilior with SEO-FRIENDLY Next.js",
+  "Agentic AI Workflow",
+  "CI/CD Pipeline with GITHUB ACTION",
 ];
 
 const socials = [
@@ -32,7 +36,7 @@ const socials = [
   },
   {
     label: "GITHUB",
-    href: "https://github.com/Shahadathossan01",
+    href: "https://github.com/Sahadat-Hosen-Dev",
     icon: Github,
   },
   { label: "TWITER", href: "", icon: Twitter },
@@ -85,7 +89,7 @@ export default function HeroSection() {
                   download="Sahadat_Hosen_Resume.pdf"
                 >
                   <Download />
-                  Download Resume
+                  Resume
                 </a>
               </Button>
 
@@ -112,7 +116,7 @@ export default function HeroSection() {
               >
                 <Link href="/">
                   <CirclePlay />
-                  Video Resume
+                  About Me in 60s
                 </Link>
               </Button>
             </div>
@@ -147,7 +151,7 @@ export default function HeroSection() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col items-center gap-3 rounded-2xl border bg-background p-3 md:flex-row md:gap-6 md:py-2 md:pl-6 md:pr-2">
             <h4 className="shrink-0 text-base font-semibold">
-              Connect with me!
+              Let&apos;s Connect
             </h4>
             <div className="relative w-full min-w-0 flex-1 py-1 md:border-l md:pl-2">
               <InfiniteSlider speedOnHover={10} speed={40} gap={12}>
